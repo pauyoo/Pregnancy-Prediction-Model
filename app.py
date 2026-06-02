@@ -6,8 +6,8 @@ import os
 
 
 st.write("""
-    ## Simple Health Prediction App
-To classify pregnancy to High, low and medium risk
+    ## Pregnancy Risk Predictor
+A machine learning tool that predicts pregnancy risk levels based on clinical health data.
 """ 
 )
 

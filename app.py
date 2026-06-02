@@ -31,13 +31,15 @@ with st.form('Patient Data'):
     DiastolicBP = st.number_input('DiastolicBP', min_value=40, max_value=130)
     HeartRate = st.number_input('Heart rate', min_value=40, max_value=160)
     bs = st.slider('BS', min_value=3.0, max_value=25.0)
-    BodyTemp = st.slider('Body Temperature(In Celcius)', min_value=35, max_value=41)
+    BodyTemp = st.slider('Body Temperature(In Celcius)', min_value=35.0, max_value=41.0)
 
     submit_button = st.form_submit_button('Predict Risk Level')
 
 ## After submission
+BodyTemp_F = (BodyTemp * 9/5) + 32  ## Form was in Celcuis, training data is in F so it needs to be converted 
+
 if submit_button:
-    input_data = np.array([[Age, SystolicBP, DiastolicBP, bs, BodyTemp, HeartRate]])
+    input_data = np.array([[Age, SystolicBP, DiastolicBP, bs, BodyTemp_F, HeartRate]])
 
     try:
         raw_prediction = model.predict(input_data)
